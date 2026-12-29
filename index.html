@@ -108,20 +108,24 @@ nav button:first-child{color:#6342a2}
 .sale .format,.availability{color:#695b7f;font-size:14px;margin:4px 0 10px}
 .sale .personal{background:#f2ecfc;color:#604198;overflow-wrap:anywhere}
 .personal summary{list-style:none}.personal summary::-webkit-details-marker{display:none}.personal summary::after{content:"+";float:right}.personal[open] summary::after{content:"−"}.personal span{display:block;font-size:14px;font-weight:600;margin-bottom:3px}
-.materials{list-style:none;margin:0 0 14px;padding:0}
-.materials li{display:grid;grid-template-columns:auto 1fr auto;gap:7px;align-items:baseline;padding:9px 0;font-size:15px;border-bottom:1px solid #eee6f4}
-.materials li:before{content:"✓";color:var(--berry);font-weight:900}
-.materials s{color:#726781;font-size:14px}
-.bonuses,.deal,#order{border-radius:18px;padding:15px;background:#fff0f5;font-size:15px}
-.bonuses strong{color:#92315c}
-.bonuses ul{margin:6px 0 0;padding-left:18px}
-.bonuses li+li{margin-top:5px}
-.deal{text-align:center;background:#f6f1ff;margin:14px 0}
-.deal .amount{font-size:36px;margin:1px 0}
-.deal small{font-size:18px}
-.deal button{margin:15px 0 5px;border-radius:999px}
-.availability{margin:10px 0 0}
-#order{background:white;border:2px solid #eadff5}
+.bundle{margin:0 -9px 14px;padding:20px clamp(12px,3.6vw,21px) 14px;border:2px solid #eb699e;border-radius:26px;background:white;box-shadow:0 8px 24px #933c8410}
+.bundle h2{text-align:center;font-size:clamp(22px,5.6vw,25px);margin:0;text-wrap:balance}
+.bundle .format{text-align:center;font-size:15px;line-height:1.45;margin:9px auto 12px;color:#66577c}
+.bundle ul{list-style:none;margin:0;padding:0}
+.bundle li{display:grid;grid-template-columns:1.3em minmax(0,1fr) auto;align-items:baseline;gap:4px 7px;padding:14px 0;border-bottom:1px dashed #e4d6ef;line-height:1.3}
+.bundle li strong{font-weight:800}
+.bundle li b{color:#715d92;font-size:15px;white-space:nowrap}
+.bundle .bonuses b{color:#a83265}
+.bundle li p{grid-column:2/-1;color:#605374;font-size:14px;margin:0;line-height:1.45}
+.bundle-total{display:flex;justify-content:space-between;font-weight:900;margin:18px 0;font-size:17px}
+.deal{text-align:center;color:#65537d;font-size:15px}
+.deal .amount{font-size:clamp(36px,10vw,46px);margin:0;color:var(--berry);letter-spacing:-1px}
+.deal small{font-size:17px;letter-spacing:0}
+.deal button{margin:16px 0 6px;border-radius:999px;font-size:17px}
+.deal .availability{margin:10px 0 0}
+@media(max-width:360px){.bundle li{font-size:15px;column-gap:5px}.bundle li b{font-size:14px}.bundle li p{grid-column:1/-1}.bundle-total{font-size:16px}}
+@media(max-width:420px){.bundle{margin-inline:-10px}}
+#order{padding:15px;border-radius:18px;font-size:15px;background:white;border:2px solid #eadff5}
 #order h2{margin:0;scroll-margin-top:18px}
 .extra{display:flex;align-items:flex-start;gap:9px;background:#fff2f7;padding:12px;border-radius:12px;margin:14px 0;cursor:pointer}
 .extra input{accent-color:var(--berry);flex:none;width:19px;height:19px;margin:2px 0}
@@ -247,25 +251,34 @@ function paymentView() {
     <h1>Do colo ao berço, <em>uma noite de cada vez</em></h1>
     <p>O plano de 7 noites mostra como diminuir o apoio aos poucos, com você por perto, sem exigir desmame ou deixar seu bebê chorando sozinho.</p>
     <details class="personal"><summary><span id="greeting"></span>${title}</summary><p>${tip}</p><p>${kit}</p></details>
-    <h2>Kit Soninho no Berço</h2>
-    <p class="format">PDF para ler no celular ou imprimir · 3 a 12 meses</p>
-    <ul class="materials">
-      <li>Guia com o plano de 7 noites <s>R$ 37,00</s></li>
-      <li>Tabela de janelas de sono por idade <s>R$ 17,00</s></li>
-      <li>Ritual de 15 minutos passo a passo <s>R$ 17,00</s></li>
-      <li>Diário de progresso para imprimir <s>R$ 9,00</s></li>
-    </ul>
-    <div class="bonuses"><strong>Dois bônus gratuitos</strong>
-      <ul><li>Plano B para noites de dentição, vacina e saltos de desenvolvimento.</li>
-      <li>Guia para o pai ou companheiro dividir os cuidados à noite.</li></ul>
-    </div>
-    <div class="deal">
-      <div>Valor total do kit <s>R$ 80,00</s></div>
-      <div class="amount">R$ 19,90 <small>no Pix</small></div>
-      <div>Ou 2× de R$ 9,95 sem juros no cartão<br>Pagamento único · Sem mensalidade</div>
-      <button type="button" class="cta" data-action="order" aria-controls="order" aria-expanded="false">Quero o kit completo →</button>
-      <p class="availability">Prévia da oferta · Vendas em breve</p>
-    </div>
+    <section class="bundle" aria-labelledby="bundle-title">
+      <h2 id="bundle-title">Kit Soninho no Berço completo</h2>
+      <p class="format">Da hora de ninar ao despertar da madrugada, saiba o que tentar em cada etapa. Tudo em PDF para ler no celular ou imprimir.</p>
+      <ul class="materials">
+        <li><span aria-hidden="true">🌙</span><strong>Guia de 7 noites</strong><b>R$ 37,00</b>
+          <p>Veja quando passar do balanço ao colo parado e como usar a voz ao lado do berço.</p></li>
+        <li><span aria-hidden="true">🕐</span><strong>Tabela de janelas de sono por idade</strong><b>R$ 17,00</b>
+          <p>Compare os intervalos entre sonecas com os sinais de sono do seu bebê, dos 3 aos 12 meses.</p></li>
+        <li><span aria-hidden="true">🛁</span><strong>Ritual de 15 minutos</strong><b>R$ 17,00</b>
+          <p>Siga uma sequência simples, passo a passo, para preparar o quarto e acalmar seu bebê antes de dormir.</p></li>
+        <li><span aria-hidden="true">📋</span><strong>Diário de progresso para imprimir</strong><b>R$ 9,00</b>
+          <p>Anote os despertares e o que ajudou em cada um. Use essas pistas para decidir o que repetir amanhã.</p></li>
+      </ul>
+      <div class="bonuses"><ul>
+        <li><span aria-hidden="true">🎁</span><strong>Bônus · Plano B para noites difíceis</strong><b>Grátis</b>
+          <p>Veja como encurtar o ritual em noites de dentição, vacina ou saltos de desenvolvimento e como retomá-lo depois.</p></li>
+        <li><span aria-hidden="true">🎁</span><strong>Bônus · Como dividir a noite</strong><b>Grátis</b>
+          <p>Combine com o pai ou companheiro quais etapas ele pode assumir, do pijama ao colo da madrugada.</p></li>
+      </ul></div>
+      <div class="bundle-total"><span>Valor total do kit</span><span>R$ 80,00</span></div>
+      <div class="deal">
+        <strong>Hoje, em um único pagamento</strong>
+        <div class="amount">R$ 19,90 <small>no Pix</small></div>
+        <div>Ou 2× de R$ 9,95 sem juros no cartão</div>
+        <button type="button" class="cta" data-action="order" aria-controls="order" aria-expanded="false">Quero o kit completo →</button>
+        <p class="availability">Prévia da oferta · Vendas em breve</p>
+      </div>
+    </section>
     <div id="order" hidden>
       <h2 tabindex="-1">Resumo do pedido</h2>
       <p>Kit Soninho no Berço · R$ 19,90</p>
