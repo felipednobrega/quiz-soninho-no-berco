@@ -119,19 +119,33 @@ main:has(.sale){border:0;background:#f8effc;box-shadow:0 18px 60px #50367029}
 #bundle-title{font-size:clamp(23px,5.7vw,27px);color:#49365f}
 .format{font-size:14px;margin-bottom:15px}
 .bundle ul{list-style:none;margin:0;padding:0 15px}
-.materials,.bonuses{border:1px solid #dccded;border-radius:22px;background:#fffbffb8;box-shadow:0 5px 14px #6445920c}
-.bundle li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:4px 10px;padding:15px 0;line-height:1.3}
+.material-list,.bonuses{border:1px solid #dccded;border-radius:22px;background:#fffbffb8;box-shadow:0 5px 14px #6445920c}
+.bundle li{display:grid;grid-template-columns:var(--icon-size,38px) minmax(0,1fr);align-items:center;gap:4px 10px;padding:15px 0;line-height:1.3}
 .bundle li+li{border-top:1px dashed #d8c5e3}
 .bundle li span{display:grid;place-items:center;background:#e7dafa;border-radius:14px;height:38px;font-size:21px;grid-row:1/3;align-self:start}
 .materials li:nth-child(2) span{background:#ffe0ea}
 .materials li:nth-child(3) span{background:#dbeafc}
 .materials li:nth-child(4) span{background:#ffe9ce}
 .bundle li strong{font-weight:800}
-.bundle li b{color:#755987;font-size:14px;white-space:nowrap}
 .bundle li p{grid-column:2/-1;color:#605374;font-size:14px;margin:0;line-height:1.45}
+.breakdown{margin:0;border-top:1px solid #e5d9ee;border-radius:0 0 21px 21px;background:#f2eafa;color:#69447f;font-size:14px}
+.breakdown summary{padding-block:13px}
+.breakdown summary:focus-visible{outline:2px solid #80549d;outline-offset:-3px;border-radius:16px}
+.breakdown table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;line-height:1.3}
+.breakdown th,.breakdown td{padding:9px 5px;text-align:right;white-space:nowrap}
+.breakdown th:first-child{white-space:normal;text-align:left;padding-left:15px}
+.breakdown :is(th,td):last-child{padding-right:15px;font-weight:800;color:#952e64}
+.breakdown thead{font-size:13px;color:#675579;background:#e9def5}
+.breakdown tbody{background:#fffaff;color:#493957}
+.breakdown tbody th{font-weight:600}
+.breakdown tbody td:nth-child(2){color:#72637e}
+.breakdown tbody tr+tr{border-top:1px solid #eee5f4}
+.breakdown tfoot{font-weight:800;border-top:1px solid #dac9e8}
+.breakdown p{padding:0 15px 14px;color:#655575;font-size:13px}
 .bonuses{margin-top:14px;background:#ffe6ee;border-color:#f4bfd4}
+.bonuses li{grid-template-columns:var(--icon-size,38px) minmax(0,1fr) auto}
 .bonuses li span{background:#ffd0df}
-.bonuses li b{color:#912651;background:#fff4f8;border-radius:20px;padding:3px 9px}
+.bonuses li b{font-size:14px;color:#912651;background:#fff4f8;border-radius:20px;padding:3px 9px}
 .bonuses li+li{border-color:#edb9ca}
 .deal{text-align:center;color:#fff8fc;font-size:15px;background:radial-gradient(ellipse at top right,#985079,transparent 72%),linear-gradient(125deg,#503460,#482e6c);padding:18px;border-radius:24px;margin-top:18px;box-shadow:0 8px 20px #5a30641c}
 .bundle-total{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed #ffffff55;padding-bottom:13px;margin-bottom:15px}
@@ -152,7 +166,10 @@ main:has(.sale){border:0;background:#f8effc;box-shadow:0 18px 60px #50367029}
 .guarantee{background:#e6d9f8;color:#563774;margin:14px 0 0}
 @media(max-width:390px){
   .bundle ul{padding:0 12px}
-  .bundle li{font-size:15px;grid-template-columns:32px minmax(0,1fr) auto;column-gap:7px}
+  .bundle li{--icon-size:32px;font-size:15px;column-gap:7px}
+  .breakdown table{font-size:13px}
+  .breakdown th:first-child{padding-left:10px}
+  .breakdown :is(th,td):last-child{padding-right:10px}
   .bundle li span{grid-row:1;height:32px;font-size:18px;border-radius:11px}
   .bundle li p{grid-column:1/-1;margin-top:4px}
   .deal{padding:15px 12px}
@@ -279,16 +296,32 @@ function paymentView() {
     <section class="bundle" aria-labelledby="bundle-title">
       <${heading} id="bundle-title">Kit Soninho no Berço completo</${heading}>
       <p class="format">Para famílias com bebês de 3 a 12 meses. Quatro materiais e dois bônus em PDF para ler no celular ou imprimir.</p>
-      <ul class="materials">
-        <li><span aria-hidden="true">🌙</span><strong>Guia de 7 noites</strong><b>R$ 37,00</b>
-          <p>Veja quando passar do balanço ao colo parado e como usar a voz ao lado do berço.</p></li>
-        <li><span aria-hidden="true">🕐</span><strong>Tabela de janelas de sono por idade</strong><b>R$ 17,00</b>
-          <p>Compare os intervalos entre sonecas com os sinais de sono do seu bebê, dos 3 aos 12 meses.</p></li>
-        <li><span aria-hidden="true">🛁</span><strong>Ritual de 15 minutos</strong><b>R$ 17,00</b>
-          <p>Siga uma sequência simples, passo a passo, para preparar o quarto e acalmar seu bebê antes de dormir.</p></li>
-        <li><span aria-hidden="true">📋</span><strong>Diário de progresso para imprimir</strong><b>R$ 9,00</b>
-          <p>Anote os despertares e o que ajudou em cada um. Use essas pistas para decidir o que repetir amanhã.</p></li>
-      </ul>
+      <div class="material-list">
+        <ul class="materials">
+          <li><span aria-hidden="true">🌙</span><strong>Guia de 7 noites</strong>
+            <p>Veja quando passar do balanço ao colo parado e como usar a voz ao lado do berço.</p></li>
+          <li><span aria-hidden="true">🕐</span><strong>Tabela de janelas de sono por idade</strong>
+            <p>Compare os intervalos entre sonecas com os sinais de sono do seu bebê, dos 3 aos 12 meses.</p></li>
+          <li><span aria-hidden="true">🛁</span><strong>Ritual de 15 minutos</strong>
+            <p>Siga uma sequência simples, passo a passo, para preparar o quarto e acalmar seu bebê antes de dormir.</p></li>
+          <li><span aria-hidden="true">📋</span><strong>Diário de progresso para imprimir</strong>
+            <p>Anote os despertares e o que ajudou em cada um. Use essas pistas para decidir o que repetir amanhã.</p></li>
+        </ul>
+        <details class="breakdown">
+          <summary>Valores por material</summary>
+          <table aria-label="Composição do preço do kit">
+            <thead><tr><th scope="col">Material</th><th scope="col">Referência</th><th scope="col">No kit</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Guia de 7 noites</th><td>R$ 37,00</td><td>R$ 9,20</td></tr>
+              <tr><th scope="row">Tabela de sono</th><td>R$ 17,00</td><td>R$ 4,23</td></tr>
+              <tr><th scope="row">Ritual de 15 min</th><td>R$ 17,00</td><td>R$ 4,23</td></tr>
+              <tr><th scope="row">Diário de progresso</th><td>R$ 9,00</td><td>R$ 2,24</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total</th><td>R$ 80,00</td><td>R$ 19,90</td></tr></tfoot>
+          </table>
+          <p>O desconto foi dividido proporcionalmente entre os quatro materiais. Os dois bônus são gratuitos.</p>
+        </details>
+      </div>
       <div class="bonuses"><ul>
         <li><span aria-hidden="true">🎁</span><strong>Bônus · Plano B para noites difíceis</strong><b>Grátis</b>
           <p>Veja como encurtar o ritual em noites de dentição, vacina ou saltos de desenvolvimento e como retomá-lo depois.</p></li>
@@ -296,7 +329,7 @@ function paymentView() {
           <p>Combine com o pai ou companheiro quais etapas ele pode assumir, do pijama ao colo da madrugada.</p></li>
       </ul></div>
       <div class="deal">
-        <div class="bundle-total"><span>Valor total do kit</span><span>R$ 80,00</span></div>
+        <div class="bundle-total"><span>Valor de referência</span><span>R$ 80,00</span></div>
         <strong>Hoje, em um único pagamento</strong>
         <div class="amount">R$ 19,90 <small>no Pix</small></div>
         <div>Ou 2× de R$ 9,95 sem juros no cartão</div>
